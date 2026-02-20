@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surat Cinta 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Musik -->
+  <audio id="bg-music" loop>
+    <source src="assets/You're My Sweetheart   -Ten Towers.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Tombol -->
+  <button id="openBtn">💌 Klik untuk baca surat</button>
+
+  <!-- Amplop -->
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h1>Untuk Kamu ❤️</h1>
+      <p>
+        Hai kamu...  
+        Terima kasih sudah hadir dalam hidupku.  
+        Kamu adalah alasan kenapa senyumku lebih sering muncul.  
+        Semoga kita selalu bersama 💖
+      </p>
+      <h3>Dengan cinta,</h3>
+      <p class="name">Namamu ❤️</p>
+    </div>
+  </div>
+
+  <!-- Container hati -->
+  <div class="hearts"></div>
+
+<script>
+  const btn = document.getElementById("openBtn");
+  const envelope = document.getElementById("envelope");
+  const music = document.getElementById("bg-music");
+
+  btn.addEventListener("click", () => {
+    envelope.classList.add("open");
+    btn.style.display = "none";
+    music.play();
+    createHearts();
+  });
+
+  function createHearts() {
+    const heartsContainer = document.querySelector(".hearts");
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
